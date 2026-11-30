@@ -9,7 +9,9 @@
 - 향후 공공 API를 연결한 AI Agent로 확장할 수 있는 기초 대시보드를 구축합니다.
 
 ## 대시보드
-GitHub Pages를 활성화한 뒤 `https://hsc-class01.github.io/PHJ_Mental-health-and-Depression-analysis/` 에서 확인할 수 있습니다.
+[대시보드 열기](https://hsc-class01.github.io/PHJ_Mental-health-and-Depression-analysis/)
+
+GitHub Pages 배포 성공 기록을 확인했습니다. [HSC-Class01 프로젝트 목록](https://github.com/HSC-Class01)에서도 대시보드 아이콘으로 이동할 수 있습니다.
 
 ## 현재 포함된 데이터
 1. 건강보험심사평가원 보도자료(2022-06-24): 2017~2021년 우울증·불안장애 진료 현황. 사용자가 제공한 HWP 첨부파일을 기반으로 수치를 정리했습니다.
