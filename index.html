@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>정신건강 및 우울증 현황 분석</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--ink:#17243a;--muted:#65738b;--bg:#f4f7fb;--card:#fff;--line:#e4eaf2;--blue:#4263eb;--teal:#0f9d91;--coral:#e76f51}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Pretendard,"Noto Sans KR",Arial,sans-serif;line-height:1.55}
+header{background:linear-gradient(120deg,#172b4d,#315b86);color:#fff;padding:44px max(22px,calc((100vw - 1180px)/2)) 38px}
+.eyebrow{font-size:12px;letter-spacing:.12em;color:#c5d8f0;font-weight:700}h1{font-size:clamp(28px,4vw,42px);margin:10px 0}header p{max-width:760px;color:#d9e5f4;margin:0}
+main{max-width:1180px;margin:26px auto;padding:0 20px 50px}.section-title{font-size:20px;margin:30px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 4px 18px #22334d08}
+.metric small{color:var(--muted);font-weight:600}.metric strong{display:block;font-size:29px;letter-spacing:-.04em;margin:8px 0 2px}.metric span{font-size:12px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.chart-card{min-height:340px}.chart-card h3{margin:0 0 12px;font-size:16px}.chart-wrap{height:265px}
+.note{font-size:13px;color:var(--muted);background:#eef3fa;border-radius:12px;padding:13px 15px;margin-top:15px}
+.insight{border-left:4px solid var(--blue);padding:14px 17px;background:white;border-radius:0 12px 12px 0;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:650;background:#f8fafd}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.sources li{margin:8px 0;font-size:14px}.footer{color:var(--muted);font-size:12px;margin-top:30px;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}@media(max-width:480px){.grid{grid-template-columns:1fr}header{padding-top:32px}}
+</style></head><body>
+<header><div class="eyebrow">PUBLIC DATA × MENTAL HEALTH</div><h1>정신건강 및 우울증 현황 분석</h1><p>공공데이터를 통해 우울증·불안장애 진료 추이와 우울감 경험률을 살펴봅니다. 통계의 정의와 조사 범위를 구분해 데이터가 말해주는 사실을 정확하게 읽습니다.</p></header>
+<main>
+<h2 class="section-title">핵심 지표 · 2017~2021년 진료자료</h2>
+<div class="grid">
+<div class="card metric"><small>2021 우울증 진료 환자</small><strong>933,481명</strong><span>2017년 대비 +35.1%</span></div>
+<div class="card metric"><small>2021 불안장애 진료 환자</small><strong>865,108명</strong><span>2017년 대비 +32.3%</span></div>
+<div class="card metric"><small>20대 우울증 환자 증가</small><strong>+127.1%</strong><span>2017년 대비 2021년</span></div>
+<div class="card metric"><small>2025 우울감 경험률</small><strong>5.9%</strong><span>질병관리청 보도자료의 시군구 중앙값</span></div>
+</div>
+<h2 class="section-title">1. 우울증과 불안장애 진료 환자 추이</h2>
+<div class="two"><div class="card chart-card"><h3>연도별 진료 환자 수</h3><div class="chart-wrap"><canvas id="trend"></canvas></div></div><div class="card chart-card"><h3>연간 총 진료비</h3><div class="chart-wrap"><canvas id="cost"></canvas></div></div></div>
+<div class="note">단위: 환자 수는 명, 진료비는 억 원. 건강보험심사평가원 자료의 주상병 기준 진료 인원으로, 전체 국민의 실제 유병자 수와 동일하지 않습니다.</div>
+<h2 class="section-title">2. 연령대별 증가율</h2>
+<div class="two"><div class="card chart-card"><h3>우울증 환자 증가율 (2017→2021)</h3><div class="chart-wrap"><canvas id="ageDep"></canvas></div></div><div class="card chart-card"><h3>불안장애 환자 증가율 (2017→2021)</h3><div class="chart-wrap"><canvas id="ageAnx"></canvas></div></div></div>
+<div class="insight"><b>핵심 발견</b><br>20대 우울증 진료 환자는 2017년 78,016명에서 2021년 177,166명으로 127.1% 증가했습니다. 불안장애 역시 20대에서 86.8% 증가해 청년층 변화가 두드러집니다.</div>
+<h2 class="section-title">3. 2025년 시도별 우울감 경험률</h2>
+<div class="card chart-card"><h3>질병관리청 지역사회건강조사</h3><div class="chart-wrap"><canvas id="region"></canvas></div><div class="note">단위: %. 서울·충남 7.0%가 가장 높고, 광주 3.4%가 가장 낮습니다. 우울감 경험률은 임상적 우울증 진단율과 다른 조사 지표입니다.</div></div>
+<h2 class="section-title">4. 연도별 주요 진료 통계</h2>
+<div class="card"><div style="overflow-x:auto"><table><thead><tr><th>연도</th><th>우울증 환자</th><th>불안장애 환자</th><th>우울증 진료비</th><th>불안장애 진료비</th></tr></thead><tbody id="yearRows"></tbody></table></div></div>
+<h2 class="section-title">5. AI Agent 분석 메모</h2>
+<div class="card"><p><b>질문 예시:</b> “20대 우울증 환자 증가 추이를 설명하고, 해석상 주의점을 알려줘.”</p><p>현재 화면은 검증된 정적 통계에 기반한 분석 대시보드입니다. 실제 생성형 AI Agent를 연결하려면 KOSIS·공공데이터포털 API 수집, 데이터 정의 검증, 통계 계산 도구, 출처가 포함된 응답 생성 기능을 추가해야 합니다.</p><div class="insight"><b>자동 요약</b><br>2017~2021년 우울증·불안장애 진료 환자 수와 진료비는 모두 증가했습니다. 특히 우울증 20대의 증가율이 가장 높았습니다. 다만 관찰된 증가만으로 사회적 원인을 단정할 수 없으며, 진료 통계는 의료기관 이용 여부의 영향을 받습니다.</div></div>
+<h2 class="section-title">데이터 출처</h2>
+<div class="card sources"><ul>
+<li><a href="https://www.hira.or.kr/bbsDummy.do?pgmid=%20HIRAA020041000100&brdScnBltNo=4&brdBltNo=10627" target="_blank">건강보험심사평가원: 2017~2021년 우울증·불안장애 진료현황</a> (사용자 제공 첨부자료)</li>
+<li><a href="https://www.kdca.go.kr/kdca/2847/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa2RjYSUyRjQxJTJGMjE1NTEzJTJGYXJ0Y2xWaWV3LmRvJTNG" target="_blank">질병관리청: 2025년 지역사회건강조사 결과</a></li>
+<li><a href="https://www.data.go.kr/data/15148649/fileData.do" target="_blank">국민건강보험공단: 연도별 시도별 불안·우울 관련 진료 현황 (2015~2024)</a></li>
+<li><a href="https://www.hira.or.kr/bbsDummy.do?brdBltNo=11326&brdScnBltNo=4&pgmid=HIRAA020041000100" target="_blank">건강보험심사평가원: 2023년 우울증 외래 2차 평가 결과</a></li>
+<li><a href="https://kosis.kr/" target="_blank">KOSIS 국가통계포털</a> · <a href="https://chs.kdca.go.kr/chs/main.do" target="_blank">질병관리청 지역사회건강조사</a> · <a href="http://www.kcnp.or.kr/" target="_blank">대한정신약물학회</a></li>
+</ul></div>
+<div class="footer">수업 프로젝트 · 공공데이터를 활용한 AI AGENT<br>데이터 기준: HIRA 2017~2021 진료자료, KDCA 2025 우울감 경험률. 출처별 정의·집계범위가 다르므로 별도 지표로 해석합니다.</div>
+</main>
+<script>
+const years=['2017','2018','2019','2020','2021'];
+const dep=[691164,764861,811862,848430,933481], anx=[653694,710510,743083,780384,865108];
+const depCost=[3038,3647,4152,4515,5271], anxCost=[1531,1844,2119,2388,2809];
+const ages=['10대 미만','10대','20대','30대','40대','50대','60대','70대','80대 이상'];
+const dGrowth=[70.2,90.2,127.1,67.3,31.6,2.8,14.5,0.5,26.8], aGrowth=[57.8,78.5,86.8,44.5,28.1,13.9,31.7,13.6,35.0];
+const regions=['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주'];
+const rates=[7.0,5.5,6.0,6.4,3.4,6.4,6.6,5.5,6.6,6.9,5.9,7.0,6.2,4.4,5.4,5.0,3.7];
+const base={responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{y:{beginAtZero:true,grid:{color:'#edf1f6'}}}};
+new Chart(document.getElementById('trend'),{type:'line',data:{labels:years,datasets:[{label:'우울증',data:dep,borderColor:'#4263eb',backgroundColor:'#4263eb22',tension:.3,fill:true},{label:'불안장애',data:anx,borderColor:'#0f9d91',backgroundColor:'#0f9d9122',tension:.3,fill:true}]},options:{...base,scales:{y:{beginAtZero:false,ticks:{callback:v=>(v/10000).toFixed(0)+'만'},grid:{color:'#edf1f6'}}}}});
+new Chart(document.getElementById('cost'),{type:'bar',data:{labels:years,datasets:[{label:'우울증',data:depCost,backgroundColor:'#4263eb'},{label:'불안장애',data:anxCost,backgroundColor:'#0f9d91'}]},options:base});
+new Chart(document.getElementById('ageDep'),{type:'bar',data:{labels:ages,datasets:[{label:'증가율(%)',data:dGrowth,backgroundColor:'#4263eb'}]},options:{...base,indexAxis:'y'}});
+new Chart(document.getElementById('ageAnx'),{type:'bar',data:{labels:ages,datasets:[{label:'증가율(%)',data:aGrowth,backgroundColor:'#0f9d91'}]},options:{...base,indexAxis:'y'}});
+new Chart(document.getElementById('region'),{type:'bar',data:{labels:regions,datasets:[{label:'우울감 경험률(%)',data:rates,backgroundColor:rates.map(v=>v>=6.8?'#e76f51':'#4263eb')}]},options:{...base,indexAxis:'y',plugins:{legend:{display:false}}}});
+document.getElementById('yearRows').innerHTML=years.map((y,i)=>'<tr><td>'+y+'</td><td>'+dep[i].toLocaleString('ko-KR')+'</td><td>'+anx[i].toLocaleString('ko-KR')+'</td><td>'+depCost[i].toLocaleString('ko-KR')+'억</td><td>'+anxCost[i].toLocaleString('ko-KR')+'억</td></tr>').join('');
+</script></body></html>
