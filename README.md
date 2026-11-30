@@ -41,7 +41,7 @@ GitHub Pages를 활성화한 뒤 `https://hsc-class01.github.io/PHJ_Mental-healt
 - [국민건강보험공단 연도별 시도별 불안·우울 진료 현황(2015~2024)](https://www.data.go.kr/data/15148649/fileData.do)
 - [건강보험심사평가원 2017~2021년 우울증·불안장애 진료현황](https://www.hira.or.kr/bbsDummy.do?pgmid=%20HIRAA020041000100&brdScnBltNo=4&brdBltNo=10627)
 - [건강보험심사평가원 2023년 우울증 외래 2차 평가 결과](https://www.hira.or.kr/bbsDummy.do?brdBltNo=11326&brdScnBltNo=4&pgmid=HIRAA020041000100)
-- [질병관리청 2025년 지역사회건강조사 결과](https://www.kdca.go.kr/kdca/2847/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa2RjYSUyRjQxJTJGMjE1NTEzJTJGYXJ0Y2xWaWV3LmRvJTNG)
+- [질병관리청 2025년 지역사회건강조사 결과](https://www.kdca.go.kr/kdca/2848/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa2RjYSUyRjQyJTJGMjE1NTEzJTJGYXJ0Y2xWaWV3LmRvJTNG)
 - [질병관리청 지역사회건강조사](https://chs.kdca.go.kr/chs/main.do)
 - [대한정신약물학회](http://www.kcnp.or.kr/)
 
