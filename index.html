@@ -35,10 +35,39 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.sour
 <div class="card chart-card"><h3>질병관리청 지역사회건강조사</h3><div class="chart-wrap"><canvas id="region"></canvas></div><div class="note">단위: %. 서울·충남 7.0%가 가장 높고, 광주 3.4%가 가장 낮습니다. 우울감 경험률은 임상적 우울증 진단율과 다른 조사 지표입니다.</div></div>
 <h2 class="section-title">4. 연도별 주요 진료 통계</h2>
 <div class="card"><div style="overflow-x:auto"><table><thead><tr><th>연도</th><th>우울증 환자</th><th>불안장애 환자</th><th>우울증 진료비</th><th>불안장애 진료비</th></tr></thead><tbody id="yearRows"></tbody></table></div></div>
-<h2 class="section-title">5. AI Agent 분석 메모</h2>
+
+<h2 class="section-title">5. 국가 정신건강현황 보고서 비교 (2022~2024년)</h2>
+<p class="note">출처: 국립정신건강센터 「국가 정신건강현황 보고서」 2022·2023·2024년판. 각 연도 보고서에 수록된 지표를 비교했습니다. 조사 기준·산출 방식이 달라질 수 있으므로 추세 해석 시 보고서의 지표 정의와 주석을 함께 확인해야 합니다.</p>
+<div class="grid">
+<div class="card metric"><small>2024 정신질환 치료 수진자</small><strong>2,828,076명</strong><span>정신의료기관 F코드 진료 실인원</span></div>
+<div class="card metric"><small>2024 인구 10만 명당 자살사망률</small><strong>29.1명</strong><span>2023년 27.3명에서 증가</span></div>
+<div class="card metric"><small>2024 정신건강서비스 이용률</small><strong>12.1%</strong><span>보고서 주요지표</span></div>
+<div class="card metric"><small>2024 정신건강 전문인력</small><strong>21.1명</strong><span>인구 10만 명당</span></div>
+</div>
+<div class="two">
+<div class="card chart-card"><h3>인구 10만 명당 정신질환 치료 수진자 수</h3><div class="chart-wrap"><canvas id="nationalTreatment"></canvas></div></div>
+<div class="card chart-card"><h3>인구 10만 명당 자살사망률</h3><div class="chart-wrap"><canvas id="nationalSuicide"></canvas></div></div>
+<div class="card chart-card"><h3>정신건강 지원체계 변화</h3><div class="chart-wrap"><canvas id="nationalSupport"></canvas></div></div>
+<div class="card chart-card"><h3>퇴원 후 치료 연속성</h3><div class="chart-wrap"><canvas id="nationalContinuity"></canvas></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>보고서 주요 지표 비교</h3><div style="overflow-x:auto"><table><thead><tr><th>지표</th><th>2022</th><th>2023</th><th>2024</th></tr></thead><tbody>
+<tr><td>우울감 경험률</td><td>11.3%</td><td>11.3%</td><td>11.6%</td></tr>
+<tr><td>인구 10만 명당 자살사망률</td><td>25.2명</td><td>27.3명</td><td>29.1명</td></tr>
+<tr><td>정신건강서비스 이용률</td><td>12.1%</td><td>12.1%</td><td>12.1%</td></tr>
+<tr><td>지역사회 정신건강증진 교육 수혜율</td><td>3.4%</td><td>4.0%</td><td>4.4%</td></tr>
+<tr><td>인구 10만 명당 정신질환 치료 수진자</td><td>5,675명</td><td>5,824명</td><td>6,113명</td></tr>
+<tr><td>인구 1인당 지역사회 정신건강 예산</td><td>7,934원</td><td>8,710원</td><td>9,145원</td></tr>
+<tr><td>인구 10만 명당 정신건강 전문인력</td><td>19.5명</td><td>20.3명</td><td>21.1명</td></tr>
+<tr><td>퇴원 후 1개월 이내 외래방문 비율</td><td>63.3%</td><td>66.1%</td><td>64.3%</td></tr>
+<tr><td>퇴원 후 1개월 이내 동일병원 재입원 비율</td><td>21.2%</td><td>16.1%</td><td>17.0%</td></tr>
+</tbody></table></div>
+<p class="note">주의: 우울감 경험률·정신질환 치료 수진자 수·자살사망률은 서로 다른 개념과 산출 기준을 가진 지표입니다. 우울감 경험률을 우울증 진단율로 해석하면 안 됩니다. 2024년 치료 수진자 2,828,076명은 15세 이상 중 정신의료기관에서 F코드로 진료받은 연간 실인원이며 치매(F00~F03)는 제외됩니다.</p></div>
+<div class="insight"><b>보고서 기반 핵심 해석</b><br>2022~2024년 인구 10만 명당 정신질환 치료 수진자와 자살사망률은 증가했습니다. 지역사회 정신건강증진 교육 수혜율과 정신건강 전문인력, 1인당 지역사회 정신건강 예산도 늘었습니다. 반면 중증 정신질환자의 퇴원 후 1개월 이내 외래방문 비율은 2023년보다 2024년에 낮아졌고, 동일병원 재입원 비율은 높아져 치료 연속성과 지역사회 돌봄 강화가 과제로 나타납니다.</div>
+<h2 class="section-title">8. AI Agent 분석 메모</h2>
 <div class="card"><p><b>질문 예시:</b> “20대 우울증 환자 증가 추이를 설명하고, 해석상 주의점을 알려줘.”</p><p>현재 화면은 검증된 정적 통계에 기반한 분석 대시보드입니다. 실제 생성형 AI Agent를 연결하려면 KOSIS·공공데이터포털 API 수집, 데이터 정의 검증, 통계 계산 도구, 출처가 포함된 응답 생성 기능을 추가해야 합니다.</p><div class="insight"><b>자동 요약</b><br>2017~2021년 우울증·불안장애 진료 환자 수와 진료비는 모두 증가했습니다. 특히 우울증 20대의 증가율이 가장 높았습니다. 다만 관찰된 증가만으로 사회적 원인을 단정할 수 없으며, 진료 통계는 의료기관 이용 여부의 영향을 받습니다.</div></div>
-<h2 class="section-title">데이터 출처</h2>
+<h2 class="section-title">7. 데이터 출처</h2>
 <div class="card sources"><ul>
+<li><a href="https://www.ncmh.go.kr/" target="_blank">국립정신건강센터: 국가 정신건강현황 보고서 2022·2023·2024</a> (사용자 제공 PDF 3종)</li>
 <li><a href="https://www.hira.or.kr/bbsDummy.do?pgmid=%20HIRAA020041000100&brdScnBltNo=4&brdBltNo=10627" target="_blank">건강보험심사평가원: 2017~2021년 우울증·불안장애 진료현황</a> (사용자 제공 첨부자료)</li>
 <li><a href="https://www.kdca.go.kr/kdca/2847/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa2RjYSUyRjQxJTJGMjE1NTEzJTJGYXJ0Y2xWaWV3LmRvJTNG" target="_blank">질병관리청: 2025년 지역사회건강조사 결과</a></li>
 <li><a href="https://www.data.go.kr/data/15148649/fileData.do" target="_blank">국민건강보험공단: 연도별 시도별 불안·우울 관련 진료 현황 (2015~2024)</a></li>
@@ -61,5 +90,11 @@ new Chart(document.getElementById('cost'),{type:'bar',data:{labels:years,dataset
 new Chart(document.getElementById('ageDep'),{type:'bar',data:{labels:ages,datasets:[{label:'증가율(%)',data:dGrowth,backgroundColor:'#4263eb'}]},options:{...base,indexAxis:'y'}});
 new Chart(document.getElementById('ageAnx'),{type:'bar',data:{labels:ages,datasets:[{label:'증가율(%)',data:aGrowth,backgroundColor:'#0f9d91'}]},options:{...base,indexAxis:'y'}});
 new Chart(document.getElementById('region'),{type:'bar',data:{labels:regions,datasets:[{label:'우울감 경험률(%)',data:rates,backgroundColor:rates.map(v=>v>=6.8?'#e76f51':'#4263eb')}]},options:{...base,indexAxis:'y',plugins:{legend:{display:false}}}});
+
+const reportYears=['2022','2023','2024'];
+new Chart(document.getElementById('nationalTreatment'),{type:'line',data:{labels:reportYears,datasets:[{label:'명 / 인구 10만 명',data:[5675,5824,6113],borderColor:'#4263eb',backgroundColor:'#4263eb22',fill:true,tension:.25}]},options:base});
+new Chart(document.getElementById('nationalSuicide'),{type:'line',data:{labels:reportYears,datasets:[{label:'명 / 인구 10만 명',data:[25.2,27.3,29.1],borderColor:'#e76f51',backgroundColor:'#e76f5122',fill:true,tension:.25}]},options:base});
+new Chart(document.getElementById('nationalSupport'),{type:'line',data:{labels:reportYears,datasets:[{label:'정신건강 전문인력(명/10만 명)',data:[19.5,20.3,21.1],borderColor:'#0f9d91',tension:.25},{label:'교육 수혜율(%)',data:[3.4,4.0,4.4],borderColor:'#4263eb',tension:.25}]},options:base});
+new Chart(document.getElementById('nationalContinuity'),{type:'line',data:{labels:reportYears,datasets:[{label:'퇴원 후 1개월 내 외래방문(%)',data:[63.3,66.1,64.3],borderColor:'#0f9d91',tension:.25},{label:'동일병원 재입원(%)',data:[21.2,16.1,17.0],borderColor:'#e76f51',tension:.25}]},options:base});
 document.getElementById('yearRows').innerHTML=years.map((y,i)=>'<tr><td>'+y+'</td><td>'+dep[i].toLocaleString('ko-KR')+'</td><td>'+anx[i].toLocaleString('ko-KR')+'</td><td>'+depCost[i].toLocaleString('ko-KR')+'억</td><td>'+anxCost[i].toLocaleString('ko-KR')+'억</td></tr>').join('');
 </script></body></html>
