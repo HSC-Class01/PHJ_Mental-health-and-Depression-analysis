@@ -31,8 +31,17 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.sour
 <h2 class="section-title">2. 연령대별 증가율</h2>
 <div class="two"><div class="card chart-card"><h3>우울증 환자 증가율 (2017→2021)</h3><div class="chart-wrap"><canvas id="ageDep"></canvas></div></div><div class="card chart-card"><h3>불안장애 환자 증가율 (2017→2021)</h3><div class="chart-wrap"><canvas id="ageAnx"></canvas></div></div></div>
 <div class="insight"><b>핵심 발견</b><br>20대 우울증 진료 환자는 2017년 78,016명에서 2021년 177,166명으로 127.1% 증가했습니다. 불안장애 역시 20대에서 86.8% 증가해 청년층 변화가 두드러집니다.</div>
+<div class="card" style="margin-top:14px"><h3>연령대별 환자 증가율 상세 (2017→2021)</h3><div style="overflow-x:auto"><table><thead><tr><th>연령대</th><th>우울증 증가율</th><th>불안장애 증가율</th></tr></thead><tbody>
+<tr><td>10대 미만</td><td>70.2%</td><td>57.8%</td></tr><tr><td>10대</td><td>90.2%</td><td>78.5%</td></tr><tr><td>20대</td><td>127.1%</td><td>86.8%</td></tr><tr><td>30대</td><td>67.3%</td><td>44.5%</td></tr><tr><td>40대</td><td>31.6%</td><td>28.1%</td></tr><tr><td>50대</td><td>2.8%</td><td>13.9%</td></tr><tr><td>60대</td><td>14.5%</td><td>31.7%</td></tr><tr><td>70대</td><td>0.5%</td><td>13.6%</td></tr><tr><td>80대 이상</td><td>26.8%</td><td>35.0%</td></tr>
+</tbody></table></div><p class="note">자료: 건강보험심사평가원 2017~2021년 진료현황. 동일인의 중복 제거 기준 및 연령별 집계 기준에 유의하세요.</p></div>
+<div class="card" style="margin-top:14px"><h3>KOSIS 건강검진 정신건강검사 참고자료</h3><p>국민건강보험공단 일반건강검진의 「기분상태 및 우울증」 선별검사 결과를 시도·연령·성별로 제공하는 통계표입니다. 수록기간은 2018~2024년입니다.</p><p><a href="https://kosis.kr/statHtml/statHtml.do?orgId=350&tblId=DT_35007_N1180&conn_path=I2" target="_blank">KOSIS 통계표 열기 (DT_35007_N1180)</a></p><p class="note">이 자료는 건강검진 선별검사 결과로, 임상적 우울증 진단 환자 수와 다릅니다. 또한 우울증 선별검사 자료이므로 불안장애 진료 환자 증가율 산출에 사용하지 않았습니다. 현재는 원자료의 세부 수치를 내려받아 검증하지 않아 그래프 수치로 임의 반영하지 않았습니다.</p></div>
+
 <h2 class="section-title">3. 2025년 시도별 우울감 경험률</h2>
 <div class="card chart-card"><h3>질병관리청 지역사회건강조사</h3><div class="chart-wrap"><canvas id="region"></canvas></div><div class="note">단위: %. 서울·충남 7.0%가 가장 높고, 광주 3.4%가 가장 낮습니다. 우울감 경험률은 임상적 우울증 진단율과 다른 조사 지표입니다.</div></div>
+
+<div class="card" style="margin-top:14px"><h3>시도별 우울감 경험률 상세 (2025년)</h3><div style="overflow-x:auto"><table><thead><tr><th>시도</th><th>우울감 경험률</th></tr></thead><tbody>
+<tr><td>서울</td><td>7.0%</td></tr><tr><td>부산</td><td>5.5%</td></tr><tr><td>대구</td><td>6.0%</td></tr><tr><td>인천</td><td>6.4%</td></tr><tr><td>광주</td><td>3.4%</td></tr><tr><td>대전</td><td>6.4%</td></tr><tr><td>울산</td><td>6.6%</td></tr><tr><td>세종</td><td>5.5%</td></tr><tr><td>경기</td><td>6.6%</td></tr><tr><td>강원</td><td>6.9%</td></tr><tr><td>충북</td><td>5.9%</td></tr><tr><td>충남</td><td>7.0%</td></tr><tr><td>전북</td><td>6.2%</td></tr><tr><td>전남</td><td>4.4%</td></tr><tr><td>경북</td><td>5.4%</td></tr><tr><td>경남</td><td>5.0%</td></tr><tr><td>제주</td><td>3.7%</td></tr>
+</tbody></table></div><p class="note">자료: 질병관리청 2025년 지역사회건강조사. 우울감 경험률은 조사에서 측정한 경험 지표이며, 의료기관의 우울증 진단율과는 다릅니다.</p></div>
 <h2 class="section-title">4. 연도별 주요 진료 통계</h2>
 <div class="card"><div style="overflow-x:auto"><table><thead><tr><th>연도</th><th>우울증 환자</th><th>불안장애 환자</th><th>우울증 진료비</th><th>불안장애 진료비</th></tr></thead><tbody id="yearRows"></tbody></table></div></div>
 
@@ -72,9 +81,9 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.sour
 <li><a href="https://www.kdca.go.kr/kdca/2847/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa2RjYSUyRjQxJTJGMjE1NTEzJTJGYXJ0Y2xWaWV3LmRvJTNG" target="_blank">질병관리청: 2025년 지역사회건강조사 결과</a></li>
 <li><a href="https://www.data.go.kr/data/15148649/fileData.do" target="_blank">국민건강보험공단: 연도별 시도별 불안·우울 관련 진료 현황 (2015~2024)</a></li>
 <li><a href="https://www.hira.or.kr/bbsDummy.do?brdBltNo=11326&brdScnBltNo=4&pgmid=HIRAA020041000100" target="_blank">건강보험심사평가원: 2023년 우울증 외래 2차 평가 결과</a></li>
-<li><a href="https://kosis.kr/" target="_blank">KOSIS 국가통계포털</a> · <a href="https://chs.kdca.go.kr/chs/main.do" target="_blank">질병관리청 지역사회건강조사</a> · <a href="http://www.kcnp.or.kr/" target="_blank">대한정신약물학회</a></li>
+<li><a href="https://kosis.kr/statHtml/statHtml.do?orgId=350&tblId=DT_35007_N1180&conn_path=I2" target="_blank">KOSIS: 시도별·연령별·성별 일반건강검진 정신건강검사 결과(기분상태 및 우울증), 2018~2024 (DT_35007_N1180)</a></li>\n<li><a href="https://kosis.kr/" target="_blank">KOSIS 국가통계포털</a> · <a href="https://chs.kdca.go.kr/chs/main.do" target="_blank">질병관리청 지역사회건강조사</a> · <a href="http://www.kcnp.or.kr/" target="_blank">대한정신약물학회</a></li>
 </ul></div>
-<div class="footer">수업 프로젝트 · 공공데이터를 활용한 AI AGENT<br>데이터 기준: HIRA 2017~2021 진료자료, KDCA 2025 우울감 경험률. 출처별 정의·집계범위가 다르므로 별도 지표로 해석합니다.</div>
+<div class="footer">수업 프로젝트 · 공공데이터를 활용한 AI AGENT<br>데이터 기준: HIRA 2017~2021 진료자료, KDCA 2025 우울감 경험률, KOSIS DT_35007_N1180(건강검진 선별검사 참고자료). 출처별 정의·집계범위가 다르므로 별도 지표로 해석합니다.</div>
 </main>
 <script>
 const years=['2017','2018','2019','2020','2021'];
