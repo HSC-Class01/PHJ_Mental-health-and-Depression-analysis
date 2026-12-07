@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>정신건강 및 우울증 현황 분석</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
 <style>
 :root{--ink:#17243a;--muted:#65738b;--bg:#f4f7fb;--card:#fff;--line:#e4eaf2;--blue:#4263eb;--teal:#0f9d91;--coral:#e76f51}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Pretendard,"Noto Sans KR",Arial,sans-serif;line-height:1.55}
@@ -128,11 +129,12 @@ const ages=['10대 미만','10대','20대','30대','40대','50대','60대','70�
 const dGrowth=[70.2,90.2,127.1,67.3,31.6,2.8,14.5,0.5,26.8], aGrowth=[57.8,78.5,86.8,44.5,28.1,13.9,31.7,13.6,35.0];
 const regions=['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주'];
 const rates=[7.0,5.5,6.0,6.4,3.4,6.4,6.6,5.5,6.6,6.9,5.9,7.0,6.2,4.4,5.4,5.0,3.7];
+Chart.register(ChartDataLabels);
 const base={responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{y:{beginAtZero:true,grid:{color:'#edf1f6'}}}};
 new Chart(document.getElementById('trend'),{type:'line',data:{labels:years,datasets:[{label:'우울증',data:dep,borderColor:'#4263eb',backgroundColor:'#4263eb22',tension:.3,fill:true},{label:'불안장애',data:anx,borderColor:'#0f9d91',backgroundColor:'#0f9d9122',tension:.3,fill:true}]},options:{...base,scales:{y:{beginAtZero:false,ticks:{callback:v=>(v/10000).toFixed(0)+'만'},grid:{color:'#edf1f6'}}}}});
 new Chart(document.getElementById('cost'),{type:'bar',data:{labels:years,datasets:[{label:'우울증',data:depCost,backgroundColor:'#4263eb'},{label:'불안장애',data:anxCost,backgroundColor:'#0f9d91'}]},options:base});
-new Chart(document.getElementById('ageDep'),{type:'bar',data:{labels:ages,datasets:[{label:'증가율(%)',data:dGrowth,backgroundColor:'#4263eb'}]},options:{...base,indexAxis:'y'}});
-new Chart(document.getElementById('ageAnx'),{type:'bar',data:{labels:ages,datasets:[{label:'증가율(%)',data:aGrowth,backgroundColor:'#0f9d91'}]},options:{...base,indexAxis:'y'}});
+new Chart(document.getElementById('ageDep'),{type:'bar',data:{labels:ages,datasets:[{label:'우울증 증가율',data:dGrowth,backgroundColor:'#4263eb'}]},options:{...base,indexAxis:'y',plugins:{legend:{display:false},datalabels:{anchor:'end',align:'right',formatter:v=>v.toFixed(1)+'%',color:'#17243a',font:{weight:'bold'}}},scales:{x:{beginAtZero:true,max:140,ticks:{callback:v=>v+'%'}},y:{grid:{display:false}}}}});
+new Chart(document.getElementById('ageAnx'),{type:'bar',data:{labels:ages,datasets:[{label:'불안장애 증가율',data:aGrowth,backgroundColor:'#0f9d91'}]},options:{...base,indexAxis:'y',plugins:{legend:{display:false},datalabels:{anchor:'end',align:'right',formatter:v=>v.toFixed(1)+'%',color:'#17243a',font:{weight:'bold'}}},scales:{x:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}},y:{grid:{display:false}}}}});
 new Chart(document.getElementById('region'),{type:'bar',data:{labels:regions,datasets:[{label:'우울감 경험률(%)',data:rates,backgroundColor:rates.map(v=>v>=6.8?'#e76f51':'#4263eb')}]},options:{...base,indexAxis:'y',plugins:{legend:{display:false}}}});
 
 const reportYears=['2022','2023','2024'];
