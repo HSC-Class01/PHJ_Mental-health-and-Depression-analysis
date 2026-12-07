@@ -88,8 +88,28 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.sour
 </div>
 <h2 class="section-title">7. AI Agent 분석 메모</h2>
 <div class="card"><p><b>질문 예시:</b> “20대 우울증 환자 증가 추이를 설명하고, 해석상 주의점을 알려줘.”</p><p>현재 화면은 검증된 정적 통계에 기반한 분석 대시보드입니다. 실제 생성형 AI Agent를 연결하려면 KOSIS·공공데이터포털 API 수집, 데이터 정의 검증, 통계 계산 도구, 출처가 포함된 응답 생성 기능을 추가해야 합니다.</p><div class="insight"><b>자동 요약</b><br>2017~2021년 우울증·불안장애 진료 환자 수와 진료비는 모두 증가했습니다. 특히 우울증 20대의 증가율이 가장 높았습니다. 다만 관찰된 증가만으로 사회적 원인을 단정할 수 없으며, 진료 통계는 의료기관 이용 여부의 영향을 받습니다.</div></div>
-<h2 class="section-title">8. 데이터 출처</h2>
+
+<h2 class="section-title">8. 서울시정신건강통계: 국내 정신질환 치료 현황</h2>
+<p class="note">출처: 서울시정신건강통계(SMHDB), 정신질환치료(국내), 2019~2023년. 기존 HIRA 우울증·불안장애 연령별 진료자료와 질환 범위 및 집계 기준이 다릅니다.</p>
+<div class="grid">
+<div class="card metric"><small>2023 국내 정신질환 진료 실인원</small><strong>3,207,966명</strong><span>우울증·불안장애·불면증·조울증·조현병</span></div>
+<div class="card metric"><small>2023 전체 수진자</small><strong>2,678,825명</strong><span>국가 정신건강현황 보고서 기준</span></div>
+<div class="card metric"><small>2023 주요 우울장애</small><strong>2,189.0명</strong><span>인구 10만 명당 진료 수진자</span></div>
+<div class="card metric"><small>2023 비자의 입원율</small><strong>36.5%</strong><span>2022년보다 1.2%p 증가</span></div></div>
+<div class="two">
+<div class="card chart-card"><h3>연령별 정신질환 진료 비율 (2019~2023)</h3><div class="chart-wrap"><canvas id="smhAge"></canvas></div></div>
+<div class="card chart-card"><h3>진단별 인구 10만 명당 진료 수진자</h3><div class="chart-wrap"><canvas id="smhDiagnosis"></canvas></div></div>
+<div class="card chart-card"><h3>정신의료기관 비자의 입원율</h3><div class="chart-wrap"><canvas id="smhAdmission"></canvas></div></div>
+<div class="card chart-card"><h3>퇴원 후 1개월 이내 치료 연속성</h3><div class="chart-wrap"><canvas id="smhFollowup"></canvas></div></div></div>
+<div class="card" style="margin-top:14px"><h3>2023년 시도별 정신 및 행동장애 진료 실인원</h3><div class="chart-wrap"><canvas id="smhProvince"></canvas></div><p class="note">단위: 명. 정신 및 행동장애 전체 진료 실인원이며 우울증만의 지역별 환자 수가 아닙니다. 지역별 인구 규모를 보정한 진료율도 아닙니다.</p></div>
+<div class="card" style="margin-top:14px"><h3>2023년 시도별 진료 및 급여 현황</h3><div style="overflow-x:auto"><table><thead><tr><th>시도</th><th>진료 실인원</th><th>진료비(억원)</th></tr></thead><tbody>
+<tr><td>전국</td><td>4,481,234</td><td>71,979.0</td></tr><tr><td>서울</td><td>832,153</td><td>10,227.4</td></tr><tr><td>부산</td><td>329,500</td><td>7,456.6</td></tr><tr><td>대구</td><td>224,180</td><td>3,963.2</td></tr><tr><td>인천</td><td>238,467</td><td>3,203.8</td></tr><tr><td>광주</td><td>111,990</td><td>2,465.0</td></tr><tr><td>대전</td><td>131,958</td><td>1,744.5</td></tr><tr><td>울산</td><td>81,004</td><td>1,602.8</td></tr><tr><td>세종</td><td>29,758</td><td>365.9</td></tr><tr><td>경기</td><td>1,068,916</td><td>13,300.2</td></tr><tr><td>강원</td><td>136,376</td><td>1,689.7</td></tr><tr><td>충북</td><td>145,884</td><td>1,990.9</td></tr><tr><td>충남</td><td>199,332</td><td>3,178.9</td></tr><tr><td>전북</td><td>182,384</td><td>3,804.4</td></tr><tr><td>전남</td><td>182,092</td><td>4,487.8</td></tr><tr><td>경북</td><td>243,722</td><td>5,438.1</td></tr><tr><td>경남</td><td>283,848</td><td>6,390.9</td></tr><tr><td>제주</td><td>59,670</td><td>668.9</td></tr>
+</tbody></table></div><p class="note">진료비는 원문 단위 천원을 억원으로 환산해 소수점 첫째 자리까지 표시했습니다.</p></div>
+<div class="two" style="margin-top:14px"><div class="card"><h3>퇴원 후 치료 연속성</h3><p>2023년 퇴원 후 1개월 이내 외래방문 비율은 66.1%(2022년 63.3%), 동일병원 재입원 비율은 16.1%(2022년 21.2%)입니다.</p></div><div class="card"><h3>입원 재원기간</h3><p>2023년 재원기간 중앙값은 29일이며, 입원환자의 47.0%는 1개월 미만, 24.2%는 1개월 이상 3개월 미만입니다.</p></div></div>
+<div class="note">주의: 3,207,966명, 2,678,825명, 시도별 전국 4,481,234명은 서로 다른 통계표와 집계범위의 수치이므로 동일한 환자 규모로 직접 비교하거나 합산하지 않습니다.</div>
+<h2 class="section-title">9. 데이터 출처</h2>
 <div class="card sources"><ul>
+<li><a href="https://www.seoulmentalhealth.kr/library/data-collections/mental-disorder-treatment" target="_blank">서울시정신건강통계(SMHDB): 정신질환치료(국내), 2019~2023년</a></li>
 <li><a href="https://www.ncmh.go.kr/" target="_blank">국립정신건강센터: 국가 정신건강현황 보고서 2022·2023·2024</a> (사용자 제공 PDF 3종)</li>
 <li><a href="https://www.hira.or.kr/bbsDummy.do?pgmid=%20HIRAA020041000100&brdScnBltNo=4&brdBltNo=10627" target="_blank">건강보험심사평가원: 2017~2021년 우울증·불안장애 진료현황</a> (사용자 제공 첨부자료)</li>
 <li><a href="https://www.kdca.go.kr/kdca/2847/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa2RjYSUyRjQxJTJGMjE1NTEzJTJGYXJ0Y2xWaWV3LmRvJTNG" target="_blank">질병관리청: 2025년 지역사회건강조사 결과</a></li>
@@ -120,5 +140,12 @@ new Chart(document.getElementById('nationalTreatment'),{type:'line',data:{labels
 new Chart(document.getElementById('nationalSuicide'),{type:'line',data:{labels:reportYears,datasets:[{label:'명 / 인구 10만 명',data:[25.2,27.3,29.1],borderColor:'#e76f51',backgroundColor:'#e76f5122',fill:true,tension:.25}]},options:base});
 new Chart(document.getElementById('nationalSupport'),{type:'line',data:{labels:reportYears,datasets:[{label:'정신건강 전문인력(명/10만 명)',data:[19.5,20.3,21.1],borderColor:'#0f9d91',tension:.25},{label:'교육 수혜율(%)',data:[3.4,4.0,4.4],borderColor:'#4263eb',tension:.25}]},options:base});
 new Chart(document.getElementById('nationalContinuity'),{type:'line',data:{labels:reportYears,datasets:[{label:'퇴원 후 1개월 내 외래방문(%)',data:[63.3,66.1,64.3],borderColor:'#0f9d91',tension:.25},{label:'동일병원 재입원(%)',data:[21.2,16.1,17.0],borderColor:'#e76f51',tension:.25}]},options:base});
+
+const smhYears=['2019','2020','2021','2022','2023'];
+new Chart(document.getElementById('smhAge'),{type:'line',data:{labels:smhYears,datasets:[{label:'20~29세',data:[11.5,12.8,13.7,14.0,13.5],borderColor:'#4263eb',tension:.25},{label:'30~39세',data:[12.7,12.8,13.2,13.8,14.1],borderColor:'#0f9d91',tension:.25},{label:'50~59세',data:[18.1,17.2,16.4,15.9,15.8],borderColor:'#e76f51',tension:.25},{label:'70세 이상',data:[21.5,21.3,20.2,19.8,19.8],borderColor:'#8b5cf6',tension:.25}]},options:base});
+new Chart(document.getElementById('smhDiagnosis'),{type:'line',data:{labels:smhYears,datasets:[{label:'주요 우울 장애',data:[1694.9,1719.0,1911.6,2079.6,2189.0],borderColor:'#4263eb',tension:.25},{label:'양극성 장애',data:[251.5,260.1,280.8,302.3,315.2],borderColor:'#0f9d91',tension:.25},{label:'조현병·분열형·망상 장애',data:[511.0,507.2,505.6,505.1,502.2],borderColor:'#e76f51',tension:.25}]},options:base});
+new Chart(document.getElementById('smhAdmission'),{type:'line',data:{labels:smhYears,datasets:[{label:'비자의 입원율(%)',data:[31.5,33.0,34.2,35.3,36.5],borderColor:'#e76f51',tension:.25}]},options:base});
+new Chart(document.getElementById('smhFollowup'),{type:'line',data:{labels:['2019','2021','2022','2023'],datasets:[{label:'퇴원 후 1개월 이내 외래방문(%)',data:[65.7,63.3,63.3,66.1],borderColor:'#0f9d91',tension:.25},{label:'동일병원 재입원(%)',data:[16.8,17.8,21.2,16.1],borderColor:'#e76f51',tension:.25}]},options:base});
+new Chart(document.getElementById('smhProvince'),{type:'bar',data:{labels:['경기','서울','부산','경남','경북','인천','대구','충남','전북','전남','충북','강원','대전','광주','울산','제주','세종'],datasets:[{label:'진료 실인원(명)',data:[1068916,832153,329500,283848,243722,238467,224180,199332,182384,182092,145884,136376,131958,111990,81004,59670,29758],backgroundColor:'#4263eb'}]},options:{...base,indexAxis:'y'}});
 document.getElementById('yearRows').innerHTML=years.map((y,i)=>'<tr><td>'+y+'</td><td>'+dep[i].toLocaleString('ko-KR')+'</td><td>'+anx[i].toLocaleString('ko-KR')+'</td><td>'+depCost[i].toLocaleString('ko-KR')+'억</td><td>'+anxCost[i].toLocaleString('ko-KR')+'억</td></tr>').join('');
 </script></body></html>
